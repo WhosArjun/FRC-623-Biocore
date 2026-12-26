@@ -25,7 +25,7 @@ public class RobotContainer {
   private final CommandGamepad driverController =
       new CommandGamepad(OperatorConstants.DRIVER_CONTROLLER_PORT);
 
-  /** The container for the robot. Contains subsystems, OI devices, and commands. */
+  /** The container for the rob]ot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     // Configure the trigger bindings
     configureBindings();
