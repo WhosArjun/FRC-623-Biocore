@@ -22,6 +22,7 @@ import swervelib.commands2.SwerveParser;
 import yams.commands2.config.SwerveDriveConfig;
 import yams.commands2.swerve.SwerveDrive;
 import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.math.util.MathUtil;
 
 
@@ -175,10 +176,22 @@ public class Drivetrain extends SubsystemBase {
     public void zeroGyro(){
         swerveDrive.zeroGyro();
     }
-    
+
     public void resetEverything(){
         resetPose(new Pose2d());
             resetEverything();
+    }
+
+    public String toString(){
+        return "Drivetrain";
+    }
+
+    public void updateOdom(){
+        visionEstimator.update(getGyroRotation(), swerveDrive.getModulePositions());
+    }
+
+    public void addVisionMeasurement(Pose2d pose, double timestamp, double stdDev){
+        swerveDrive.addVisionMeasurement(pose, timestamp, VecBuilder.fill(stdDev,stdDev,stdDev));
     }
 
 
