@@ -4,7 +4,12 @@
 
 package first.robot;
 
+import org.wpilib.fields.Field;
+import org.wpilib.fields.Fields;
 import org.wpilib.math.geometry.Translation2d;
+
+
+
 
 /**
  * The Constants class provides a convenient place for teams to hold robot-wide numerical or boolean
@@ -19,7 +24,7 @@ public final class Constants {
     public static final int kDriverControllerPort = 0;
   }
   public static final double MAX_SPEED = 6.7;
-  public static AprilTagFieldLayout kTagLayout = AprilTagFieldLayout.loadField(AprilTagFields.k2026RebuiltAndymark);  
+  public static Field kTagLayout = Field.loadField(Fields.FRC_2026_REBUILT_ANDY_MARK);
 
   public static Translation2d redHub = new Translation2d(11.901, 1.481); //red hub
   public static Translation2d blueHub = new Translation2d(11.901, 4.021); //blue hub
