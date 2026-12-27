@@ -7,26 +7,41 @@ package first.robot;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.button.CommandGamepad;
 import org.wpilib.command2.button.Trigger;
+import org.wpilib.driverstation.Joystick;
+
 import first.robot.Constants.OperatorConstants;
 import first.robot.commands.Autos;
+import first.robot.commands.DriveCommand;
 import first.robot.commands.ExampleCommand;
+import first.robot.subsystems.Drivetrain;
 import first.robot.subsystems.ExampleSubsystem;
 
-/**
- * This class is where the bulk of the robot should be declared. Since Command-based is a
- * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
- * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
- * subsystems, commands, and trigger mappings) should be declared here.
- */
+
 public class RobotContainer {
-  // The robot's subsystems and commands are defined here...
-  private final ExampleSubsystem exampleSubsystem = new ExampleSubsystem();
+  //Buttonboards
+  private final Joystick m_buttonboardA;
+  private final Joystick m_buttonboardB;
 
-  private final CommandGamepad driverController =
-      new CommandGamepad(OperatorConstants.DRIVER_CONTROLLER_PORT);
+  //Joystick
+  private final Joystick m_Joystick;
 
-  /** The container for the rob]ot. Contains subsystems, OI devices, and commands. */
+  //Subsystems
+  public final Drivetrain m_drivetrain;
+  public final DriveCommand m_driveCommand;
+
+
   public RobotContainer() {
+    m_buttonboardA = new Joystick(0);
+    m_buttonboardB = new Joystick(2);
+    m_Joystick = new Joystick(1);
+
+    m_drivetrain = new Drivetrain();
+    m_driveCommand = new DriveCommand(m_drivetrain,
+                                      () -> {return -m_Joystick.getRawAxis(1);},
+                                      () -> {return -m_Joystick.getRawAxis(0);},
+                                      () -> {return -m_Joystick.getRawAxis(2);},
+                                      () -> {return m_Joystick.getRawButton(4);}
+                                    );
     // Configure the trigger bindings
     configureBindings();
   }
@@ -40,11 +55,9 @@ public class RobotContainer {
    */
   private void configureBindings() {
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
-    new Trigger(exampleSubsystem::exampleCondition).onTrue(new ExampleCommand(exampleSubsystem));
 
     // Schedule `exampleMethodCommand` when the Gamepad's right face button is pressed,
     // cancelling on release.
-    driverController.faceRight().whileTrue(exampleSubsystem.exampleMethodCommand());
   }
 
   /**
@@ -54,6 +67,6 @@ public class RobotContainer {
    */
   public Command getAutonomousCommand() {
     // An example command will be run in autonomous
-    return Autos.exampleAuto(exampleSubsystem);
+    return null;
   }
 }

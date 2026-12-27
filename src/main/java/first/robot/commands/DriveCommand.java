@@ -42,7 +42,8 @@ public class DriveCommand extends Command{
 
     @Override
     public void execute(){
-        double joystickX = xTranslationSupplier.getAsDouble();
+        //Joystick controls
+        double joystickX = xTranslationSupplier.getAsDouble(); 
         double joystickY = yTranslationSupplier.getAsDouble();
         double joystickTheta = thetaTranlationSupplier.getAsDouble();
         drivetrain.swerveDrive.setFieldRelativeChassisSpeeds(new ChassisVelocities(
