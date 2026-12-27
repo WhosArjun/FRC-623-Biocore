@@ -37,7 +37,7 @@ public class Drivetrain extends SubsystemBase {
       swerveDrive = SwerveParser.createSwerveDrive(new File(Filesystem.getDeployDirectory(), "swerve"), config);
     } catch (Exception e) {
       e.printStackTrace();
-      throw new RuntimeException("67 yams");
+      throw new RuntimeException("butter cookies");
     }
 
     visionEstimator = new SwerveDrivePoseEstimator(swerveDrive.getKinematics(),swerveDrive.getRotation(),swerveDrive.getModulePositions(),swerveDrive.getPose());
