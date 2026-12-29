@@ -54,6 +54,7 @@ public class RobotContainer {
    * org.wpilib.command2.button.CommandJoystick Flight joysticks}.
    */
   private void configureBindings() {
+    m_drivetrain.setDefaultCommand(m_driveCommand);
     // Schedule `ExampleCommand` when `exampleCondition` changes to `true`
 
     // Schedule `exampleMethodCommand` when the Gamepad's right face button is pressed,
